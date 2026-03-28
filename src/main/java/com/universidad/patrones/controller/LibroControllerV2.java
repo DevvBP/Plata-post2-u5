@@ -8,7 +8,6 @@ import com.universidad.patrones.service.LibroService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,12 +17,16 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v2/libros")
-@RequiredArgsConstructor
 @Tag(name = "Libros", description = "API para la gestión de libros usando DTOs")
 public class LibroControllerV2 {
 
     private final LibroService libroService;
     private final LibroMapper libroMapper;
+
+    public LibroControllerV2(LibroService libroService, LibroMapper libroMapper) {
+        this.libroService = libroService;
+        this.libroMapper = libroMapper;
+    }
 
     @Operation(summary = "Listar todos los libros")
     @GetMapping

@@ -2,17 +2,19 @@ package com.universidad.patrones.service;
 
 import com.universidad.patrones.model.Libro;
 import com.universidad.patrones.repository.LibroRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
-@RequiredArgsConstructor
 public class LibroService {
 
     private final LibroRepository libroRepository;
+
+    public LibroService(LibroRepository libroRepository) {
+        this.libroRepository = libroRepository;
+    }
 
     public List<Libro> obtenerTodos() {
         return libroRepository.findAll();

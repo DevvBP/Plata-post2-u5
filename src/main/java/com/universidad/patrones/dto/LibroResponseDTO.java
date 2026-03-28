@@ -1,16 +1,30 @@
 package com.universidad.patrones.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class LibroResponseDTO {
     private Long id;
     private String titulo;
     private String autor;
     private String isbn;
     private int anioPublicacion;
+
+    public LibroResponseDTO() {}
+
+    public LibroResponseDTO(Long id, String titulo, String autor, String isbn, int anioPublicacion) {
+        this.id = id;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.isbn = isbn;
+        this.anioPublicacion = anioPublicacion;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String getAutor() { return autor; }
+    public void setAutor(String autor) { this.autor = autor; }
+    public String getIsbn() { return isbn; }
+    public void setIsbn(String isbn) { this.isbn = isbn; }
+    public int getAnioPublicacion() { return anioPublicacion; }
+    public void setAnioPublicacion(int anioPublicacion) { this.anioPublicacion = anioPublicacion; }
 }
